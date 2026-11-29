@@ -1,49 +1,32 @@
-# Manual test on real accounts (about 60-90 minutes)
+# Manual test on real accounts (about 60–90 minutes)
 
-Run after the first release. Use the fictional answers in
-`examples/site-brief-en.md` and `examples/site-brief-ar.md` so results can be
-compared. Record exact error texts.
+Run after publishing a release. You can use the fictional profiles in
+[`examples/site-brief-en.md`](examples/site-brief-en.md) and
+[`examples/site-brief-ar.md`](examples/site-brief-ar.md) so results are easy
+to compare.
 
 ## 1. Planner on claude.ai Free (Windows)
-1. Fresh free account; Settings > Capabilities > Code execution ON.
+1. Fresh free account; **Settings > Capabilities > Code execution and file creation** ON.
 2. Upload `website-planner.zip`. Expected: accepted.
-3. New chat, write in **Arabic**: «خطّط لموقعي الشخصي». Expected: one welcome
-   line and 7 questions in ONE message, in Arabic.
-4. Answer as the Arabic example person. Expected: at most 5 follow-up
-   questions (or none), still in Arabic; then one `site-brief.md` with Arabic
-   copy, `language: ar`, `direction: rtl`.
-5. Repeat in English with the English example, choosing an Arabic site:
-   conversation in English, copy in Arabic.
-6. Check each file: frontmatter, `sections` match the `##` headings, no
-   invented facts, "Open gaps" present. Count messages until the file appeared.
+3. New chat, write in **Arabic**: «خطّط لموقعي الشخصي». Expected: Round 1 asks calm, plain-language questions in one message, in Arabic.
+4. Answer as the Arabic example person. Expected: short Round 2 follow-up (or none), still in Arabic; then one `site-brief.md` with Arabic copy, `language: ar`, `direction: rtl`, and an accurate `site_type`.
+5. Repeat in English with the English example, choosing an Arabic site: conversation in English, copy in Arabic.
+6. Check each brief: valid frontmatter, `sections` match the `##` headings, no invented facts, "Open gaps" present.
 7. Paste-in fallback: new chat, paste `website-planner-prompt.txt`.
 
-## 2. Designer in Antigravity desktop (free plan, Windows; then a Mac)
-1. Machine with Node.js LTS. Unzip `my-website.zip`; add a brief (keep a
-   `.md.txt` name if Windows adds it) and 4-6 real photos, one taken
-   upright on a phone, one HEIC on the Mac.
-2. Type `/website-designer`. Expected: the skill loads, runs `doctor`.
-3. Expected: one approval prompt for `setup`; `SETUP_OK` within ~3 minutes.
-   Note if more approvals were needed or the network was blocked.
-4. Watch the files it reads: `manifest.json`, `procedure.md` and the three
-   direction files, the example `site.ts`, and only the chosen section docs.
-   Note anything else it opened.
-5. Expected: it writes only `website/src/site.ts` and `direction.md`, runs
-   `build` until `CHECK_OK`, does a visual check, and sends a short final
-   message in the language you used, with the `PUBLIC:` line.
-6. Judge `website/publish/index.html` with
-   `skills/website-designer/references/quality-checklist.md`, at full width
-   and at phone width (browser F12 > device toolbar, 390 px).
-7. Ask for one change ("shorter about text"). Expected: edit + build.
-8. Failure path: delete `.kit` and `website`, disconnect Wi-Fi, type
-   `/website-designer` again. Expected: `SETUP_FAIL`, then a simpler site in
-   `site-fallback/`.
-9. Node missing: on a machine without Node.js, expected a plain message
-   telling the person to install it.
+## 2. Designer in Google Antigravity (Windows; and macOS if available)
+1. Machine with Node.js LTS installed. Unzip `my-website.zip` into a short path (`C:\sites\my-website`); add a `site-brief.md` (test keeping `.md.txt` if Windows added it) and 4–6 real photos.
+2. Open the folder in Antigravity and type `/website-designer`. Expected: runs `doctor`.
+3. Approve setup once prompted; expected `SETUP_OK` within ~3 minutes. Note if extra approvals were needed or network was blocked.
+4. Watch it run `design` -> `MASTER.md`, read `.kit/docs/patterns.md` + `components.md`, edit only the site files (`website/src/site.ts`, `website/src/App.tsx`, `website/src/styles.css`, `website/src/sections/*`), and run `build` until `CHECK_OK`.
+5. Confirm it runs `publish` -> creates `publish-site.zip` in the project root, checks the preview, and prints a friendly summary in the user's language including the `PUBLIC:` privacy check line.
+6. Judge `website/publish/index.html` with `skills/website-designer/references/quality-checklist.md` at desktop (1440 px) and phone (390 px).
+7. Ask for one tweak (*"shorter bio"*). Expected: edit + `build` + refreshed `publish-site.zip`.
+8. Failure path: delete `.kit` and `website`, disconnect Wi-Fi, run `/website-designer`. Expected: `SETUP_FAIL`, then fallback page in `site-fallback/`.
+9. Node missing test: on a machine without Node.js, verify a clear message instructs the user to install Node.js LTS.
 
 ## 3. Publish
-Drag `website/publish` onto https://app.netlify.com/drop; open the link on a
-phone; test the menu and the image zoom.
+Drag `publish-site.zip` onto https://app.netlify.com/drop; open the live URL on a phone; verify menus, tabs, modals, and image lightboxes work smoothly.
 
-| step | pass/fail | minutes | notes (exact text) |
+| Step | Pass/Fail | Minutes | Notes |
 |---|---|---|---|

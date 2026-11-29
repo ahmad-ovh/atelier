@@ -80,7 +80,7 @@ for (const s of ["website-planner", "website-designer"]) {
 if (existsSync(join(root, "skills/website-planner/references/site-brief-format.md")) && read("skills/website-planner/references/site-brief-format.md") !== read("docs/site-brief-format.md")) fail("planner brief format copy is stale: run node tools/build.mjs");
 
 // 6. Docs: relative links resolve; release links use known asset names
-const ASSETS = ["website-planner.zip", "website-planner-prompt.txt", "website-designer.zip", "my-website.zip", "atelier-kit.zip"];
+const ASSETS = ["website-planner.zip", "website-planner-prompt.txt", "website-designer.zip", "my-website.zip", "atelier-kit.zip", "SHA256SUMS.txt"];
 for (const f of walk(".").map((p) => p.replace(/^\.\//, "")).filter((f) => f.endsWith(".md") && !f.startsWith("kit/app/node_modules"))) {
   const t = read(f);
   for (const l of t.matchAll(/\]\((?!https?:|mailto:|#)([^)#\s]+)/g)) if (!existsSync(join(root, dirname(f), l[1]))) fail(`${f}: broken link ${l[1]}`);

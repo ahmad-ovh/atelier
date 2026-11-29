@@ -1,13 +1,10 @@
 # Atelier
 
-> Turn a 10-minute AI interview into a bespoke personal website — portfolios, solo studios, freelance landing pages, and editorial hubs, with zero coding.
+> Turn a short AI chat into a custom personal website — portfolios, solo studios, freelance landing pages, and academic hubs — with zero coding required.
 
 [العربية](README.ar.md)
 
-Atelier pairs two specialized AI skills that take you from a casual conversation to a deployed React site tailored to what you're actually building:
-
-1. **Website Planner** *(Claude)* — asks two quick, human-friendly rounds of questions (or reads your uploaded CV/resume), picks the right site format (`portfolio`, `studio`, `landing`, `editorial`, or `creator`), writes all final copy, and exports `site-brief.md`.
-2. **Website Designer** *(Google Antigravity)* — runs a local design-system generator (`KIT design`) to lock in a high-contrast palette, typography, and composable **shadcn/ui**, **Magic UI**, and **Motion Primitives** blocks tailored to your site type—no generic AI slop and no mismatched developer clichés on creative sites.
+Atelier walks you through making a real website in three simple parts: have a quick conversation with Claude to gather your words, let Google Antigravity design and build the pages on your computer, and drag one ready-made ZIP file onto Netlify Drop to put it online for free.
 
 | | |
 |---|---|
@@ -17,44 +14,43 @@ Atelier pairs two specialized AI skills that take you from a casual conversation
 
 *Shown with fictional profiles and sample photography.*
 
-## What You Can Build
-
-`KIT design` matches your brief to one of five focused personal site systems:
-
-- **Portfolio & Builder** — split hero, asymmetric Bento projects, case-study modals, and stack marquee.
-- **Solo Studio & Gallery** — minimal header, full-bleed `21:9` lead photography, and image lightboxes with zero tech clichés.
-- **Freelance & Indie Landing Page** — above-the-fold value prop, sprint/offer cards, 3-step process, and FAQ accordion.
-- **Editorial & Academic Dossier** — calm reading hierarchy, tabbed publications/CV, and zero flashy motion.
-- **Creator & Maker Hub** — newsletter/product showcase with Bento highlights and direct links.
-
 ## Downloads
 
-Grab the latest release files:
+[Browse all files on the Latest Release page](https://github.com/ahmad-ovh/atelier/releases/latest) or grab what you need directly:
 
-| File | Purpose |
+| File | What it is for |
 |---|---|
-| [website-planner.zip](https://github.com/ahmad-ovh/atelier/releases/latest/download/website-planner.zip) | Planner skill — upload to Claude (`Customize > Skills`) |
-| [website-planner-prompt.txt](https://github.com/ahmad-ovh/atelier/releases/latest/download/website-planner-prompt.txt) | Plain-text Planner prompt if skill uploads aren't available |
-| [my-website.zip](https://github.com/ahmad-ovh/atelier/releases/latest/download/my-website.zip) | Ready-to-use project folder with the Designer skill pre-installed |
-| [website-designer.zip](https://github.com/ahmad-ovh/atelier/releases/latest/download/website-designer.zip) | Standalone Designer skill (for global Antigravity installation) |
+| [website-planner.zip](https://github.com/ahmad-ovh/atelier/releases/latest/download/website-planner.zip) | **Step 1 (Claude):** Upload in Claude (`Customize > Skills`) to plan your website text. |
+| [website-planner-prompt.txt](https://github.com/ahmad-ovh/atelier/releases/latest/download/website-planner-prompt.txt) | **Step 1 backup:** Copy-paste into any Claude chat if you cannot upload skills. |
+| [my-website.zip](https://github.com/ahmad-ovh/atelier/releases/latest/download/my-website.zip) | **Step 2 (Antigravity):** Ready-to-use project folder with the Designer assistant already inside *(recommended for most people)*. |
+| [website-designer.zip](https://github.com/ahmad-ovh/atelier/releases/latest/download/website-designer.zip) | **Optional:** Standalone Designer skill if you prefer installing it globally in Antigravity. |
+| [atelier-kit.zip](https://github.com/ahmad-ovh/atelier/releases/latest/download/atelier-kit.zip) | **Automatic / Offline:** Downloaded automatically on first run; only download manually if you have slow or restricted internet ([Offline Setup](docs/offline-setup.md)). |
 
-The design kit (`atelier-kit.zip`) is fetched and verified automatically by the Designer on first run.
+## Quick Start (3 Easy Steps)
 
-## Quick Start
+**Before you begin:** You only need free personal accounts on [Claude](https://claude.ai) and [Google Antigravity](https://antigravity.google), plus [Node.js (LTS)](https://nodejs.org) installed on your computer using the default installer options.
 
-**Prerequisites:** [Node.js](https://nodejs.org) (LTS) and [Google Antigravity](https://antigravity.google) installed.
+1. **Plan your words** — In Claude, turn on *Code execution and file creation*, upload `website-planner.zip` (or paste `website-planner-prompt.txt`), and write **"Plan my personal website."** Upload your resume or answer two short rounds of questions, then download `site-brief.md`.
+2. **Build your site** — Unzip `my-website.zip`, put `site-brief.md` inside the folder and your photos inside `assets/`, open that folder in Antigravity, and type `/website-designer`. Click **Allow / Accept** when Antigravity asks to run setup.
+3. **Go live in seconds** — Atelier builds your site and packs **`publish-site.zip`** right inside your project folder. Open [Netlify Drop](https://app.netlify.com/drop) (or `https://netlify.app/go`), sign in for free, and drag `publish-site.zip` onto the page.
 
-1. **Plan your content** — In Claude, enable *Code execution and file creation*, upload `website-planner.zip` (or paste `website-planner-prompt.txt`), and say **"Plan my personal website."** Upload your resume or answer two short rounds, then download `site-brief.md`.
-2. **Build your site** — Unzip `my-website.zip`, drop `site-brief.md` in the folder and your photos into `assets/`, open the folder in Antigravity, and run `/website-designer`. Approve the kit setup command when prompted.
-3. **Publish** — Atelier automatically packs your built site into `publish-site.zip` right inside your project folder. Open [Netlify Drop](https://app.netlify.com/drop), sign in for free, and drag `publish-site.zip` onto the page to go live in seconds.
+Need detailed screenshots and plain-language instructions? Read the **[Full Step-by-Step Guide (EN)](docs/guide-en.md)** · **[دليل الاستخدام الكامل (AR)](docs/guide-ar.md)** · **[Offline & Slow Internet Setup](docs/offline-setup.md)**
 
-Full walkthrough: [Step-by-step Guide (EN)](docs/guide-en.md) · [دليل الاستخدام (AR)](docs/guide-ar.md)
+## What You Can Make
 
-## Features
+Atelier automatically shapes your site around what you actually do, rather than squeezing everyone into the same template:
 
-- **Zero generic AI slop** — No purple gradients or cookie-cutter 3-column icon cards; distinct archetypes (`BentoGrid`, split studio, RTL academic dossier) with real interactive `Dialog` modals, `Tabs`, `Accordion`, `Marquee`, and `Spotlight` micro-interactions.
-- **English & Arabic (RTL)** — Full right-to-left layout, logical CSS spacing, and curated Arabic + Latin font pairings.
-- **Built-in guardrails** — Automatic TypeScript checks, image resizing & EXIF orientation fixes, pre-rendered HTML for fast loading and link previews, and a pre-publish privacy summary listing any public emails, numbers, or PDFs.
+- **Portfolio & Builder** — highlight projects in clean Bento cards, pop-up case studies, and experience timelines.
+- **Solo Studio & Gallery** — wide showcase photography and zoomable lightboxes with zero tech clutter.
+- **Freelance & Indie Landing Page** — clear headline, service/offer cards, 3-step process, and an interactive FAQ.
+- **Editorial & Academic Dossier** — calm, book-like reading hierarchy with tabbed papers, talks, and CV entries.
+- **Creator & Maker Hub** — spotlight newsletters, tools, downloads, and social links in one personal space.
+
+## Why Atelier
+
+- **No generic AI templates** — Picks readable high-contrast color palettes, curated font pairs, and tailored section layouts automatically instead of purple gradients and cookie-cutter 3-column boxes.
+- **English & Arabic (RTL)** — Built-in right-to-left layout, proper spacing, and crisp Arabic + Latin font pairings.
+- **Safety & polish built in** — Automatically optimizes large photos, checks spelling/layout issues, and shows you a privacy summary of every email, link, or file that will be public before you publish. *(Under the hood: React, TypeScript, Tailwind CSS, shadcn/ui, Magic UI, and Motion Primitives.)*
 
 ## License
 

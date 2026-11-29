@@ -2,16 +2,25 @@
 
 All notable changes. Versions follow `VERSION`; release tags are `v<version>`.
 
-## [1.0.0] - unreleased
+## [1.0.0] - 2026-11-30
 
-First public version.
+First public release of **Atelier**.
 
-- Website Planner skill (claude.ai) and paste-in prompt: two short question
-  rounds in the user's language, final copy in English or Arabic, `site-brief.md`.
-- Website Designer skill (Antigravity): one Node helper (`kit.mjs`) with
-  doctor, setup, build, check; pinned, checksum-verified kit download.
-- atelier: Vite + React + TypeScript + Tailwind CSS v4 app,
-  pre-rendered static output; 21 section components restyled from typed art
-  direction (19 type pairs incl. 6 Arabic, 6 tested colour strategies,
-  11 signature moves); RTL via logical properties and Radix Direction.
-- Release workflow publishing stable-named assets; CI on Windows and macOS.
+### What to download
+
+- **`website-planner.zip`** — Upload to Claude (`Customize > Skills`) to plan your website text in a short chat.
+- **`website-planner-prompt.txt`** — Paste-in backup for Claude if skill upload is unavailable.
+- **`my-website.zip`** — Ready-to-use project folder with the Designer skill pre-installed *(recommended for most people)*.
+- **`website-designer.zip`** — Standalone Designer skill (for global installation in Google Antigravity).
+- **`atelier-kit.zip`** — Design kit downloaded automatically by the Designer on first run (only download manually for offline or restricted networks).
+- **`SHA256SUMS.txt`** — File checksums for verification.
+
+Need help getting started? Read the [English Guide](https://github.com/ahmad-ovh/atelier/blob/main/docs/guide-en.md), [Arabic Guide (دليل الاستخدام)](https://github.com/ahmad-ovh/atelier/blob/main/docs/guide-ar.md), or [Offline Setup](https://github.com/ahmad-ovh/atelier/blob/main/docs/offline-setup.md).
+
+### What is new in 1.0.0
+
+- **Website Planner (Claude skill + paste-in prompt):** Two quick, user-friendly interview rounds (or resume/CV upload), automatic choice among 5 personal site systems (`portfolio`, `studio`, `landing`, `editorial`, `creator`), and structured copy exported as `site-brief.md`.
+- **Website Designer (Antigravity skill + `kit.mjs`):** Includes `doctor`, `setup`, `design`, `build`, `check`, `preview`, and `publish`, with pinned, SHA-256 verified kit download, automatic image sizing/EXIF rotation, and pre-publish privacy summary.
+- **Design System Generator (`KIT design` -> `MASTER.md`):** Generates tailored palettes, EN/AR typography pairings, layout dials, and composable block selections from `kit/design-systems.json`.
+- **UI Architecture:** React 19, Vite, TypeScript, Tailwind CSS v4, and vendored **shadcn/ui**, **Magic UI**, **Motion Primitives**, and **Lucide** icons with full pre-rendered HTML and English LTR / Arabic RTL support.
+- **One-Drag Publishing (`KIT publish`):** Packs `website/publish/` into `publish-site.zip` ready to drag straight onto Netlify Drop.

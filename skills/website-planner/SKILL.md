@@ -107,5 +107,5 @@ Whatever is missing goes under "Open gaps", never invented.
   folder; put your photos (renamed as listed) into its `assets` folder.
   If the computer saves it as `site-brief.md.txt` or `site-brief (1).md`,
   that is fine. Then open the folder in Antigravity and type `/website-designer`.
-- Without the workshop tools, the text in the file can be pasted into any
+- Even without Antigravity, the text in the file can be pasted into any
   website builder.

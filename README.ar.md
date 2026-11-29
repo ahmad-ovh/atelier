@@ -2,14 +2,11 @@
 
 # أتيليه (Atelier)
 
-> حوّل مقابلة قصيرة بالذكاء الاصطناعي إلى موقع شخصي مصمم خصيصاً لك — بورتفوليو، استوديو إبداعي، صفحة هبوط مستقلة، أو موقع مقالات وأبحاث، دون كتابة سطر برمجي واحد.
+> حوّل محادثة قصيرة بالذكاء الاصطناعي إلى موقع شخصي مصمّم خصيصاً لك — بورتفوليو، استوديو فردي، صفحة خدمات مستقلة، أو ملف بحثي — دون كتابة سطر برمجي واحد.
 
 [English](README.md)
 
-يجمع **Atelier** بين مهارتين متكاملتين للذكاء الاصطناعي تنقلانك من محادثة عادية إلى موقع React متكامل يناسب نوع موقعك الفعلي:
-
-1. **مخطِّط الموقع (`Website Planner`)** *(على Claude)* — يسألك جولتين سريعتين بأسلوب بسيط (أو يقرأ سيرتك الذاتية المرفوعة)، يحدّد نوع الموقع (`portfolio` أو `studio` أو `landing` أو `editorial` أو `creator`)، يكتب النصوص النهائية، ويسلّمك ملف `site-brief.md`.
-2. **مصمِّم الموقع (`Website Designer`)** *(على Google Antigravity)* — يشغّل مولّد نظام التصميم المحلي (`KIT design`) لاختيار الألوان والخطوط والأنماط المناسبة لنوع موقعك، ويبني الصفحة بمكونات **shadcn/ui** و **Magic UI** و **Motion Primitives** دون قوالب مكررة.
+يساعدك **Atelier** على إطلاق موقعك في ثلاث خطوات واضحة: أجب عن أسئلة بسيطة في Claude لتجهيز نصوصك، ثم افتح المجلد في Google Antigravity ليبني الموقع تلقائياً على جهازك، وأخيراً اسحب ملفاً مضغوطاً واحداً إلى Netlify Drop ليصبح موقعك متاحاً على الإنترنت مجاناً.
 
 | | |
 |---|---|
@@ -19,42 +16,43 @@
 
 *أمثلة مبنية لملفات تعريف افتراضية وصور تجريبية.*
 
-## ما يمكنك بناؤه
-
-يختار أمر `KIT design` تلقائياً أحد خمسة أنظمة تصميم شخصية تناسب هدفك:
-
-- **بورتفوليو وباحث عن عمل (`portfolio`)** — واجهة مقسّمة، شبكة Bento للمشاريع، نوافذ دراسة حالة، وشريط مهارات.
-- **استوديو فردي ومعرض أعمال (`studio`)** — ترويسة بسيطة وصور عريضة واضحة دون أي زوائد أو أيقونات تقنية.
-- **صفحة هبوط مستقلة (`landing`)** — عرض واضح للخدمة أو المنتج، بطاقات الباقات، 3 خطوات للعمل، وأسئلة متكررة.
-- **ملف أكاديمي ومقالات (`editorial`)** — تدرج طباعي هادئ وتبويبات للأبحاث والمنشورات والسيرة.
-- **صفحة صانع محتوى أو منتجات (`creator`)** — عرض للأدوات الرقمية والنشرات البريدية.
-
 ## التنزيل
+
+[تصفح كل الملفات في صفحة أحدث إصدار](https://github.com/ahmad-ovh/atelier/releases/latest) أو نزّل ما تحتاجه مباشرة:
 
 | الملف | الوظيفة |
 |---|---|
-| [website-planner.zip](https://github.com/ahmad-ovh/atelier/releases/latest/download/website-planner.zip) | مهارة المخطِّط — تُرفع إلى Claude (`Customize > Skills`) |
-| [website-planner-prompt.txt](https://github.com/ahmad-ovh/atelier/releases/latest/download/website-planner-prompt.txt) | نص المخطِّط للصق المباشر إذا لم تتوفر ميزة رفع المهارات |
-| [my-website.zip](https://github.com/ahmad-ovh/atelier/releases/latest/download/my-website.zip) | مجلد مشروع جاهز وبداخله مهارة المصمِّم |
-| [website-designer.zip](https://github.com/ahmad-ovh/atelier/releases/latest/download/website-designer.zip) | مهارة المصمِّم وحدها للتثبيت العام في Antigravity |
+| [website-planner.zip](https://github.com/ahmad-ovh/atelier/releases/latest/download/website-planner.zip) | **الخطوة 1 (Claude):** ارفعه في Claude (`Customize > Skills`) لتخطيط نصوص موقعك. |
+| [website-planner-prompt.txt](https://github.com/ahmad-ovh/atelier/releases/latest/download/website-planner-prompt.txt) | **بديل الخطوة 1:** نص للصق المباشر في محادثة Claude إذا لم يتوفر رفع المهارات. |
+| [my-website.zip](https://github.com/ahmad-ovh/atelier/releases/latest/download/my-website.zip) | **الخطوة 2 (Antigravity):** مجلد مشروع جاهز وبداخله مهارة المصمِّم *(الأسهل لمعظم المستخدمين)*. |
+| [website-designer.zip](https://github.com/ahmad-ovh/atelier/releases/latest/download/website-designer.zip) | **اختياري:** مهارة المصمِّم وحدها إذا أردت تثبيتها بشكل عام في Antigravity. |
+| [atelier-kit.zip](https://github.com/ahmad-ovh/atelier/releases/latest/download/atelier-kit.zip) | **تلقائي / دون إنترنت:** ينزّله المصمِّم تلقائياً عند التشغيل الأول؛ نزّله يدوياً فقط إذا كان اتصالك بطيئاً أو مقيداً ([دليل الإعداد دون إنترنت](docs/offline-setup.md)). |
 
-يقوم المصمِّم بتنزيل حزمة التصميم (`atelier-kit.zip`) والتحقق منها تلقائياً عند التشغيل الأول.
+## البدء السريع (3 خطوات سهلة)
 
-## البدء السريع
+**قبل أن تبدأ:** تحتاج فقط إلى حساب شخصي مجاني في [Claude](https://claude.ai) وتطبيق [Google Antigravity](https://antigravity.google)، مع تثبيت [Node.js (نسخة LTS)](https://nodejs.org) بالخيارات الافتراضية.
 
-**المتطلبات:** تثبيت [Node.js](https://nodejs.org) (نسخة LTS) و [Google Antigravity](https://antigravity.google).
+1. **خطّط لمحتواك** — في Claude فعّل خيار *Code execution and file creation*، وارفع `website-planner.zip` (أو الصق `website-planner-prompt.txt`)، واكتب **«خطّط لموقعي الشخصي»**. ارفع سيرتك الذاتية أو أجب عن جولتين من الأسئلة البسيطة، ثم نزّل `site-brief.md`.
+2. **ابنِ موقعك** — فك ضغط `my-website.zip`، وضع `site-brief.md` داخل المجلد وصورك داخل `assets/`، ثم افتح المجلد في Antigravity واكتب `/website-designer`. اضغط **Allow / Accept** عند طلب السماح بأمر الإعداد.
+3. **انشر موقعك خلال ثوانٍ** — يجهّز Atelier ملف **`publish-site.zip`** مباشرة داخل مجلد مشروعك. افتح [Netlify Drop](https://app.netlify.com/drop) (أو `https://netlify.app/go`) وسجّل الدخول مجاناً، ثم اسحب `publish-site.zip` وأفلته في الصفحة.
 
-1. **خطّط لمحتواك** — في Claude فعّل *Code execution and file creation*، وارفع `website-planner.zip` (أو الصق `website-planner-prompt.txt`)، واكتب **«خطّط لموقعي الشخصي»**. ارفع سيرتك الذاتية أو أجب عن الجولتين، ثم نزّل `site-brief.md`.
-2. **ابنِ موقعك** — فك ضغط `my-website.zip`، ضع `site-brief.md` في المجلد وصورك في `assets/`، افتح المجلد في Antigravity، واكتب `/website-designer`. اسمح بأمر الإعداد عند الطلب.
-3. **انشر موقعك** — يجهّز Atelier ملف `publish-site.zip` مباشرة داخل مجلد مشروعك. افتح [Netlify Drop](https://app.netlify.com/drop) وسجّل الدخول مجاناً ثم اسحب `publish-site.zip` وأفلته في الصفحة ليصبح موقعك متاحاً خلال ثوانٍ.
+تريد شرحاً مفصلاً خطوة بخطوة؟ اقرأ **[دليل الاستخدام الكامل (العربية)](docs/guide-ar.md)** · **[Full Step-by-Step Guide (EN)](docs/guide-en.md)** · **[الإعداد على شبكة بطيئة أو دون إنترنت](docs/offline-setup.md)**
 
-الدليل الكامل: [دليل الاستخدام (AR)](docs/guide-ar.md) · [Step-by-step Guide (EN)](docs/guide-en.md)
+## ما يمكنك بناؤه
 
-## المميزات
+يشكّل Atelier موقعك حسب طبيعة عملك بدلاً من حشر الجميع في قالب واحد:
 
-- **تصميم حقيقي بعيد عن القوالب النمطية** — شبكات Bento غير متماثلة، نوافذ تفاعلية للمشاريع، تبويبات للخبرة والتعليم، وحركات دقيقة مدروسة.
-- **دعم كامل للعربية (RTL) والإنجليزية** — اتجاه من اليمين إلى اليسار وخطوط عربية ولاتينية مختارة بعناية.
-- **فحص تلقائي قبل النشر** — تحقق من الأنواع البرمجية، ضغط الصور وتعديل اتجاهها تلقائياً، توليد HTML مسبق للسرعة، وعرض قائمة بكل بريد أو رابط سيصبح عاماً.
+- **بورتفوليو وباحث عن عمل** — إبراز المشاريع في بطاقات Bento، ونوافذ دراسة الحالة، وسجل الخبرات.
+- **استوديو فردي ومعرض أعمال** — صور عريضة واضحة مع تكبير مريح للصور دون أي زوائد تقنية.
+- **صفحة هبوط مستقلة** — عرض واضح للخدمة، بطاقات الباقات، 3 خطوات للعمل، وأسئلة متكررة.
+- **ملف أكاديمي ومقالات** — قراءة مريحة وهادئة مع تبويبات للأوراق العلمية والمحاضرات والسيرة.
+- **صفحة صانع محتوى أو منتجات** — إبراز النشرات البريدية والأدوات والروابط الشخصية في مكان واحد.
+
+## لماذا Atelier
+
+- **تصميم حقيقي بعيد عن القوالب المكررة** — يختار ألواناً مريحة وعالية التباين وخطوطاً وتخطيطات تناسب تخصصك تلقائياً.
+- **دعم كامل للعربية (RTL) والإنجليزية** — اتجاه صحيح من اليمين إلى اليسار مع خطوط عربية ولاتينية متناسقة.
+- **فحص وخصوصية مدمجة** — يضغط الصور الكبيرة تلقائياً ويصلح اتجاهها، ويعرض عليك قبل النشر قائمة بكل بريد إلكتروني أو رابط أو ملف سيصبح عاماً. *(يستخدم داخلياً: React و TypeScript و Tailwind CSS و shadcn/ui و Magic UI و Motion Primitives.)*
 
 ## الترخيص
 

@@ -1,91 +1,57 @@
-# Maintainers: publish, release, CI
+# Maintainers: validate, release, CI
 
-Nothing in this file has been executed by the author of the repository
-contents; run it yourself.
+## 1. Local verification (Windows PowerShell, Node 22.12+)
 
-## 1. First publish
+Run the full validation, build, contrast, and end-to-end smoke suite before tagging:
 
-Check locally first (Node 22.12+):
-
-```bash
-node tools/build.mjs          # validates everything, writes dist/
-node tests/tools/contrast.mjs # colour contrast at every hue
-node tests/smoke.mjs          # end-to-end: setup, photos, build, checks (needs npm registry)
+```powershell
+node tests\tools\contrast.mjs  # colour contrast at every hue
+node tools\build.mjs           # validates repo & builds 6 assets into dist/
+node tests\smoke.mjs           # end-to-end: setup, design, photos, build, publish
 ```
 
-### A. The GitHub repository does not exist yet
-Create it on github.com: owner `ahmad-ovh`, name `atelier`,
-**Public**, and do NOT add a README, .gitignore or licence. Then, in this folder:
+*(Note: `tools\build.mjs` syncs `docs/site-brief-format.md` into both skills before running `tools/validate.mjs`.)*
 
-```bash
-git init -b main
-git add .
-git status            # dist/, node_modules/, tests/out/ must NOT be listed
-git commit -m "atelier 1.0.0"
-git remote add origin https://github.com/ahmad-ovh/atelier.git
-git push -u origin main
-```
+## 2. Publishing a release
 
-### B. You already created it WITH a README or licence
-Use the same commands, but before `git push`:
+Ensure:
+- `VERSION`, `kit/manifest.json`, `kit/app/package.json`, `KIT_VERSION` in `skills/website-designer/scripts/kit.mjs`, and `## [<VERSION>] - YYYY-MM-DD` in `CHANGELOG.md` all match.
+- `ci` workflow is green on `main`.
 
-```bash
-git pull origin main --allow-unrelated-histories   # resolve conflicts: keep this folder's README.md and LICENSE
-git push -u origin main
-```
+Then create and push the release tag (`v<VERSION>`):
 
-(Or, if the remote only has GitHub's default files and you do not need them:
-`git push -u origin main --force` replaces them. Only do this on a new repository.)
-
-### On GitHub after the push
-- Actions tab: the `ci` workflow runs `validate` and `smoke` on Windows and
-  macOS (Node 22.12 and 24). It must be green before you tag.
-- Settings > General: description *"Two AI skills (Claude + Antigravity)
-  that plan and build a distinctive one-page personal website. English and
-  Arabic."*; topics: `personal-website`, `portfolio`, `claude`, `agent-skills`,
-  `antigravity`, `react`, `tailwindcss`, `shadcn`, `rtl`, `arabic`, `workshop`.
-- Settings > Actions > General > Workflow permissions: leave "Read" (the
-  release job asks for write itself).
-
-## 2. Release (how students get files)
-
-```bash
-# CHANGELOG.md: change "## [1.0.0] - unreleased" to today's date, commit, push
-git tag -a v1.0.0 -m "v1.0.0"
+```powershell
+git tag -a v1.0.0 -m "Atelier v1.0.0"
 git push origin v1.0.0
 ```
 
-The `release` workflow runs CI again, rebuilds, checks that the tag equals
-`v` + `VERSION`, and publishes a release with: `website-planner.zip`,
-`website-planner-prompt.txt`, `website-designer.zip`, `my-website.zip`,
-`atelier-kit.zip`, `SHA256SUMS.txt`.
+The `.github/workflows/release.yml` workflow triggers on `v*` tags (and can also be triggered manually with `workflow_dispatch`), runs CI, verifies the tag matches `VERSION`, extracts the matching `CHANGELOG.md` section as release notes, and publishes 6 assets:
+- `website-planner.zip`
+- `website-planner-prompt.txt`
+- `my-website.zip`
+- `website-designer.zip`
+- `atelier-kit.zip`
+- `SHA256SUMS.txt`
 
-Then check:
-- https://github.com/ahmad-ovh/atelier/releases/latest/download/my-website.zip downloads.
-- https://github.com/ahmad-ovh/atelier/releases/download/v1.0.0/atelier-kit.zip downloads
-  (this exact URL is pinned inside the Designer skill).
-- The release is marked "Latest".
+After the release workflow finishes, verify:
+- `https://github.com/ahmad-ovh/atelier/releases/latest` shows the release marked **Latest** with all 6 downloadable files.
+- `https://github.com/ahmad-ovh/atelier/releases/latest/download/my-website.zip` downloads cleanly.
+- `https://github.com/ahmad-ovh/atelier/releases/download/v1.0.0/atelier-kit.zip` downloads cleanly (this exact pinned URL is embedded inside `kit.mjs`).
 
-## 3. Next versions
+Never move or delete a published tag: existing copies of the Designer skill depend on the exact checksummed `atelier-kit.zip` at their pinned release tag.
 
-1. Change `VERSION`, `kit/manifest.json` `version`, `kit/app/package.json`
-   `version`, `KIT_VERSION` in `skills/website-designer/scripts/kit.mjs`, and
-   add a `## [x.y.z]` CHANGELOG entry. `node tools/validate.mjs` fails until
-   all agree.
-2. Commit, push, wait for green CI, tag `vx.y.z`, push the tag.
-3. Never move or delete a published tag: old skills keep downloading their
-   own pinned kit, verified by checksum.
+## 3. Repository settings checklist (GitHub)
 
-## How the pieces stay in sync
-- One version (`VERSION`), checked against manifest, app, skill script,
-  changelog and (in CI) the tag.
-- The kit ZIP is reproducible; its SHA-256 is written into the released
-  `kit.mjs`, which refuses any other kit file. Source checkouts carry a
-  placeholder and skip the check.
-- Student links use `releases/latest/download/<name>`; asset names never
-  change. The validator rejects links to unknown asset names.
+- **Settings > General > Description:** *"Turn a short AI chat into a custom personal website — portfolios, solo studios, freelance landing pages, and academic hubs — with zero coding required."*
+- **Topics:** `personal-website`, `portfolio`, `claude`, `agent-skills`, `antigravity`, `react`, `tailwindcss`, `shadcn`, `rtl`, `arabic`.
+- **Settings > Actions > General > Workflow permissions:** Keep default `Read repository contents` (`release.yml` requests `contents: write` only in its publish job).
 
-## Updating dependencies
-In `kit/app`: change exact versions in `package.json`, run `npm install`,
-then `node tools/build.mjs` and `node tests/smoke.mjs`, and look at the
-gallery sites (`tests/sites/`) before releasing. Keep exact versions (no `^`).
+## 4. How the pieces stay in sync
+
+- One version (`VERSION`) checked against manifest, app, skill script, changelog, and (during release builds) the Git tag.
+- `atelier-kit.zip` is deterministic; `tools/build.mjs` injects its SHA-256 into the packaged `kit.mjs`, which rejects tampered downloads. Source checkouts keep the `__KIT_SHA256__` placeholder and skip hash checks when running with `KIT_SOURCE`.
+- Public download links use `releases/latest/download/<name>` so filenames stay constant across releases. `tools/validate.mjs` rejects broken Markdown links and unknown release asset filenames.
+
+## 5. Updating dependencies
+
+In `kit/app`, pin exact versions in `package.json` (no `^` or `~`), run `npm install`, run `node tools\build.mjs` and `node tests\smoke.mjs`, verify third-party licenses in `THIRD-PARTY.md`, and inspect rendered test sites before releasing.
