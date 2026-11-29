@@ -1,0 +1,56 @@
+{
+  "kit": "atelier",
+  "version": "1.0.0",
+  "manifest_schema": 2,
+  "how": "Run `KIT design` to generate MASTER.md from design-systems.json and site-brief.md. Then read docs/patterns.md ONLY for the block IDs named in MASTER.md, plus docs/components.md for exact prop names. Write website/src/site.ts and website/src/App.tsx (you may also extend website/src/styles.css). Never edit src/kit/* or src/components/*.",
+  "app": {
+    "template": "app/",
+    "write": ["src/site.ts", "src/App.tsx", "src/styles.css"],
+    "types": "app/src/kit/types.ts",
+    "design_systems": "design-systems.json",
+    "patterns": "docs/patterns.md",
+    "components": "docs/components.md",
+    "node": ">=22.12.0",
+    "commands": {"build": "npm run build", "output": "publish/"}
+  },
+  "libraries": [
+    {"name":"react, react-dom","license":"MIT","install":"npm (lockfile)","use":"rendering; pre-rendered at build"},
+    {"name":"tailwindcss, @tailwindcss/vite","license":"MIT","install":"npm (lockfile)","use":"styling; tokens in src/styles.css"},
+    {"name":"shadcn/ui","license":"MIT","install":"vendored in app/src/components/ui","use":"Button, Card, Badge, Tabs, Accordion, Dialog, Sheet, Separator, Avatar, Tooltip"},
+    {"name":"Magic UI","license":"MIT","install":"vendored in app/src/components/magic","use":"BentoGrid, BlurFade, BorderBeam, Dock, Marquee, NumberTicker, TextAnimate"},
+    {"name":"Motion Primitives","license":"MIT","install":"vendored in app/src/components/motion","use":"Spotlight, AnimatedBackground, Magnetic, Tilt, GridPattern"},
+    {"name":"radix-ui","license":"MIT","install":"npm (lockfile)","use":"Accordion, Avatar, Dialog, Direction, Separator, Slot, Tabs, Tooltip"},
+    {"name":"motion","license":"MIT","install":"npm (lockfile)","use":"BlurFade and TextAnimate reveals"},
+    {"name":"Lucide icons","license":"ISC","install":"25 icons inlined in app/src/components/ui/icons.tsx","use":"UI and social icons"},
+    {"name":"Google Fonts families","license":"SIL OFL 1.1","install":"linked at runtime","use":"type pairs in direction/type-pairs.md"}
+  ],
+  "direction": [
+    {"id":"procedure","file":"direction/procedure.md","use":"read first; step by step"},
+    {"id":"type-pairs","file":"direction/type-pairs.md","use":"direction.type"},
+    {"id":"color","file":"direction/color.md","use":"direction.color, hue, accent"},
+    {"id":"signatures","file":"direction/signatures.md","use":"direction.signature"}
+  ],
+  "sections": [
+    {"id":"nav-bar","for":"nav","media":"none","fits":"default top bar","doc":"docs/sections/nav-bar.md"},
+    {"id":"nav-rail","for":"nav","media":"none","fits":"layout rail; 4+ sections","doc":"docs/sections/nav-rail.md"},
+    {"id":"intro-statement","for":"intro","media":"none","fits":"headline-led, any field","doc":"docs/sections/intro-statement.md"},
+    {"id":"intro-portrait","for":"intro","media":"portrait","fits":"has a portrait","doc":"docs/sections/intro-portrait.md"},
+    {"id":"intro-index","for":"intro","media":"none","fits":"title page; text-led fields","doc":"docs/sections/intro-index.md"},
+    {"id":"intro-banner","for":"intro","media":"one wide work image","fits":"visual/performance, M3","doc":"docs/sections/intro-banner.md"},
+    {"id":"about-prose","for":"about","media":"none","fits":"2+ paragraphs","doc":"docs/sections/about-prose.md"},
+    {"id":"about-facts","for":"about","media":"optional portrait","fits":"short text + facts","doc":"docs/sections/about-facts.md"},
+    {"id":"work-index","for":"work","media":"optional thumbs","fits":"3-8 text-led projects","doc":"docs/sections/work-index.md"},
+    {"id":"work-feature","for":"work","media":"image per item","fits":"2-5 projects with images","doc":"docs/sections/work-feature.md"},
+    {"id":"work-mosaic","for":"work","media":"4-12 images","fits":"image-led portfolio","doc":"docs/sections/work-mosaic.md"},
+    {"id":"work-case","for":"work","media":"optional","fits":"1-2 deep projects","doc":"docs/sections/work-case.md"},
+    {"id":"cv-ledger","for":"experience, education","media":"none","fits":"one dated list","doc":"docs/sections/cv-ledger.md"},
+    {"id":"cv-split","for":"experience, education","media":"none","fits":"2-3 short lists side by side","doc":"docs/sections/cv-split.md"},
+    {"id":"skills-groups","for":"skills","media":"none","fits":"grouped skills, no bars","doc":"docs/sections/skills-groups.md"},
+    {"id":"entries-list","for":"writing, talks, awards, custom","media":"none","fits":"titled dated entries","doc":"docs/sections/entries-list.md"},
+    {"id":"offer-list","for":"services","media":"none","fits":"freelance offers","doc":"docs/sections/offer-list.md"},
+    {"id":"quote-pull","for":"quote","media":"none","fits":"one real quote","doc":"docs/sections/quote-pull.md"},
+    {"id":"contact-large","for":"contact","media":"none","fits":"contact is the goal","doc":"docs/sections/contact-large.md"},
+    {"id":"contact-split","for":"contact","media":"none","fits":"several channels, calm","doc":"docs/sections/contact-split.md"},
+    {"id":"footer-colophon","for":"footer","media":"none","fits":"always (automatic)","doc":"docs/sections/footer-colophon.md"}
+  ]
+}

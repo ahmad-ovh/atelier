@@ -1,0 +1,5 @@
+Put your photos here (JPG or PNG), named as in your site-brief.md, for example:
+  portrait.jpg
+  project-kiln.jpg
+Big phone photos are fine: they are made smaller automatically.
+Only add what you are happy to have on a public website.

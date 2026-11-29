@@ -1,0 +1,30 @@
+YOUR WEBSITE PROJECT FOLDER / مجلد مشروع موقعك
+================================================
+
+Before you start: install Node.js LTS from https://nodejs.org (default options).
+
+1. Put site-brief.md (from Claude) in THIS folder, next to this file.
+2. Put your photos (JPG or PNG; CV as PDF if you want it) in the "assets" folder.
+3. Open Antigravity > File > Open Folder > choose THIS folder (the one with START-HERE.txt).
+4. In the agent chat type  /website-designer  and press Enter.
+5. When Antigravity asks to allow a command, click Allow / Accept.
+6. When it finishes, you will find  publish-site.zip  right here in THIS folder.
+   To go live for free: open https://app.netlify.com/drop, sign in, and drag
+   publish-site.zip  onto the page.
+
+Tip: Keep this folder path short if possible, e.g. C:\sites\my-website.
+Leave the ".agents" folder alone — it holds the designer assistant.
+
+----
+قبل أن تبدأ: ثبّت Node.js (نسخة LTS) من https://nodejs.org بالخيارات الافتراضية.
+
+1. ضع ملف site-brief.md (من Claude) في هذا المجلد بجانب هذا الملف.
+2. ضع صورك (JPG أو PNG، والسيرة الذاتية PDF إن أردت) في مجلد assets.
+3. في Antigravity اختر Open Folder ثم حدّد هذا المجلد نفسه.
+4. اكتب في محادثة الوكيل  /website-designer  واضغط Enter.
+5. إذا طلب Antigravity السماح بتشغيل أمر، اضغط Allow أو Accept.
+6. عند الانتهاء ستجد ملف  publish-site.zip  جاهزاً هنا في هذا المجلد.
+   للنشر مجاناً: افتح https://app.netlify.com/drop وسجّل الدخول ثم اسحب
+   ملف  publish-site.zip  وأفلته في الصفحة.
+
+نصيحة: اجعل مسار المجلد قصيراً إن أمكن (مثل C:\sites\my-website)، ولا تحذف مجلد .agents.

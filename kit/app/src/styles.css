@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+/* atelier tokens.
+   --pk-* values come from src/site.ts (direction) via kit/direction.ts.
+   The neutral defaults below only apply if no theme is set. */
+:root {
+  --pk-font-display: Georgia, serif; --pk-font-body: system-ui, sans-serif; --pk-font-meta: ui-monospace, monospace;
+  --pk-display-weight: 600; --pk-display-tracking: -0.02em; --pk-display-leading: 1.02; --pk-display-case: none;
+  --pk-display-stretch: 100%; --pk-body-leading: 1.6; --pk-body-size: var(--pk-step-0); --pk-meta-case: none; --pk-meta-tracking: 0;
+  --pk-ground: #fff; --pk-card: #fff; --pk-surface: #f2f2f2; --pk-ink: #1a1a1a; --pk-ink-soft: #595959; --pk-line: #d4d4d4; --pk-accent: #1a1a1a; --pk-on-accent: #fff;
+  --pk-radius: 0px; --pk-image-filter: none; --pk-density: 1;
+  --pk-s1: calc(0.25rem * var(--pk-density)); --pk-s2: calc(0.5rem * var(--pk-density)); --pk-s3: calc(1rem * var(--pk-density));
+  --pk-s4: calc(1.5rem * var(--pk-density)); --pk-s5: calc(2.5rem * var(--pk-density)); --pk-s6: calc(4rem * var(--pk-density));
+  --pk-s7: calc(6.5rem * var(--pk-density));
+  --pk-gutter: clamp(1rem, 4.5vw, 3.5rem);
+
+  /* shadcn/ui variable names, so components added with the shadcn CLI follow the art direction */
+  --background: var(--pk-ground); --foreground: var(--pk-ink); --card: var(--pk-card); --card-foreground: var(--pk-ink);
+  --popover: var(--pk-ground); --popover-foreground: var(--pk-ink); --primary: var(--pk-ink); --primary-foreground: var(--pk-ground);
+  --secondary: var(--pk-surface); --secondary-foreground: var(--pk-ink); --muted: var(--pk-surface); --muted-foreground: var(--pk-ink-soft);
+  --accent: var(--pk-surface); --accent-foreground: var(--pk-ink); --border: var(--pk-line); --input: var(--pk-line); --ring: var(--pk-accent);
+  --radius: var(--pk-radius);
+}
+
+@theme inline {
+  --color-ground: var(--pk-ground);
+  --color-surface: var(--pk-surface);
+  --color-ink: var(--pk-ink);
+  --color-ink-soft: var(--pk-ink-soft);
+  --color-line: var(--pk-line);
+  --color-accent: var(--pk-accent);
+  --color-on-accent: var(--pk-on-accent);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --animate-marquee: marquee var(--duration, 36s) linear infinite;
+  --animate-border-beam: border-beam var(--beam-duration, 10s) linear infinite;
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --font-display: var(--pk-font-display);
+  --font-body: var(--pk-font-body);
+  --font-meta: var(--pk-font-meta);
+  --text-step--1: var(--pk-step--1);
+  --text-step-0: var(--pk-step-0);
+  --text-step-1: var(--pk-step-1);
+  --text-step-2: var(--pk-step-2);
+  --text-step-3: var(--pk-step-3);
+  --text-step-4: var(--pk-step-4);
+  --text-step-5: var(--pk-step-5);
+  --text-step-6: var(--pk-step-6);
+  --spacing-s1: var(--pk-s1);
+  --spacing-s2: var(--pk-s2);
+  --spacing-s3: var(--pk-s3);
+  --spacing-s4: var(--pk-s4);
+  --spacing-s5: var(--pk-s5);
+  --spacing-s6: var(--pk-s6);
+  --spacing-s7: var(--pk-s7);
+  --spacing-gutter: var(--pk-gutter);
+  --radius-site: var(--pk-radius);
+}
+
+/* Display type: headings, the name, big links */
+@utility display {
+  font-family: var(--pk-font-display);
+  font-weight: var(--pk-display-weight);
+  letter-spacing: var(--pk-display-tracking);
+  line-height: var(--pk-display-leading);
+  text-transform: var(--pk-display-case);
+  font-stretch: var(--pk-display-stretch);
+  text-wrap: balance;
+}
+/* Small secondary text: dates, kinds, labels */
+@utility meta {
+  font-family: var(--pk-font-meta);
+  font-size: var(--pk-step--1);
+  letter-spacing: var(--pk-meta-tracking);
+  text-transform: var(--pk-meta-case);
+  color: var(--pk-ink-soft);
+  line-height: 1.45;
+}
+@utility page {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: var(--pk-gutter);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; hanging-punctuation: first last; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body {
+    background: var(--pk-ground); color: var(--pk-ink); font-family: var(--pk-font-body);
+    font-size: var(--pk-body-size); line-height: var(--pk-body-leading); overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { filter: var(--pk-image-filter); border-radius: var(--pk-radius); }
+  p, li, dd { text-wrap: pretty; }
+  a { text-underline-offset: 0.2em; text-decoration-thickness: 0.07em; }
+  a:hover { color: var(--pk-accent); }
+  :focus-visible { outline: 2px solid var(--pk-accent); outline-offset: 3px; }
+  ::selection { background: var(--pk-accent); color: var(--pk-on-accent); }
+  time { font-variant-numeric: tabular-nums; }
+  [id] { scroll-margin-top: 5rem; }
+
+  /* Arabic: no letter-spacing, no uppercase, no fake italics, taller lines */
+  html:lang(ar) { --pk-display-tracking: 0; --pk-meta-tracking: 0; --pk-display-case: none; --pk-meta-case: none; }
+  html:lang(ar) body { line-height: max(var(--pk-body-leading), 1.8); }
+  html:lang(ar) h1, html:lang(ar) h2 { line-height: max(var(--pk-display-leading), 1.25); }
+  html:lang(ar) h3 { line-height: 1.4; }
+  html:lang(ar) em, html:lang(ar) i { font-style: normal; }
+}
+
+/* Signature: marked phrase (from *stars* in copy) */
+.sig-mark { color: var(--pk-accent); font-style: italic; }
+html:lang(ar) .sig-mark { font-style: normal; }
+[data-signature="marked-phrase"][data-mark="underline"] .sig-mark { color: inherit; font-style: inherit; text-decoration: underline; text-decoration-color: var(--pk-accent); text-decoration-thickness: 0.09em; text-underline-offset: 0.12em; }
+.sig-duotone { background: var(--pk-accent); }
+.sig-duotone img { filter: grayscale(1) contrast(1.1); mix-blend-mode: multiply; border-radius: 0; }
+html:not(:lang(ar)) .sig-dropcap > p:first-child::first-letter {
+  float: inline-start; font-family: var(--pk-font-display); font-weight: var(--pk-display-weight);
+  font-size: 3.6em; line-height: 0.82; margin-inline-end: 0.08em; margin-top: 0.06em; color: var(--pk-accent);
+}
+.sig-calligraphic { font-family: var(--pk-font-name, var(--pk-font-display)); font-weight: 400; }
+
+/* First paragraph of running text reads as a lede */
+.prose-site { max-width: 64ch; }
+.prose-site > * + * { margin-top: 1em; }
+.prose-site > p:first-child { font-size: var(--pk-step-1); line-height: 1.45; }
+html:lang(ar) .prose-site > p:first-child { line-height: 1.75; }
+
+/* Overlay animations for Sheet and Dialog (no extra package). Reduced motion: none. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="overlay"][data-state="open"] { animation: pk-fade 180ms ease-out; }
+  [data-slot="sheet"][data-state="open"] { animation: pk-sheet 260ms cubic-bezier(.2,.7,.2,1); }
+  [data-slot="dialog"][data-state="open"] { animation: pk-fade 200ms ease-out; }
+}
+@keyframes pk-fade { from { opacity: 0; } }
+@keyframes pk-sheet { from { translate: 0 -0.75rem; opacity: 0; } }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(calc(-100% - var(--gap, 1rem))); } }
+@keyframes border-beam { 100% { offset-distance: 100%; } }
+@keyframes accordion-down { from { height: 0; } to { height: var(--radix-accordion-content-height); } }
+@keyframes accordion-up { from { height: var(--radix-accordion-content-height); } to { height: 0; } }

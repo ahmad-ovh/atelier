@@ -1,0 +1,54 @@
+Atelier Personal & Non-Commercial ShareAlike License
+
+Copyright (c) 2026 ahmad-ovh
+
+1. Definitions
+- "The Work" means this repository, including the Atelier skills, prompts,
+  design kit, scripts, and documentation (excluding third-party libraries
+  listed in THIRD-PARTY.md).
+- "Personal Website" means a website representing a single individual person
+  for their own personal portfolio, resume, or personal presence. Websites for
+  companies, startups, agencies, organizations, teams, brands, or commercial
+  entities do NOT qualify as personal websites under this license.
+
+2. Personal & Non-Commercial Use
+You are free to use, copy, and share The Work for personal, educational, or
+non-commercial purposes—including building a Personal Website for yourself—
+provided you keep this copyright notice and give clear attribution to
+"ahmad-ovh" (https://github.com/ahmad-ovh/atelier).
+
+3. Modifications (ShareAlike + Dual Attribution)
+If you modify, adapt, fork, or build upon The Work and distribute or publish
+your modified version, you MUST:
+  (a) release your modified version under this EXACT SAME license (ShareAlike);
+  (b) preserve clear attribution to the original author, "ahmad-ovh"
+      (https://github.com/ahmad-ovh/atelier); AND
+  (c) include attribution to yourself (the modifier) and indicate that changes
+      were made.
+
+4. Commercial & Organizational Use
+Any commercial or organizational use of The Work—including using it to build
+company or client websites, offering it as a paid service, bundling it into a
+commercial product, or using it in paid workshops—is NOT permitted without:
+  (a) explicit prior written permission from ahmad-ovh, AND
+  (b) clear attribution to ahmad-ovh.
+
+5. Your Own Personal Website
+A Personal Website (for a single individual) that you generate for yourself
+using The Work belongs to you; you may host and share your own personal site
+freely.
+
+6. Third-Party Components
+Third-party libraries and components vendored or installed by the kit (such as
+shadcn/ui, Magic UI, Motion Primitives, Radix UI, Motion, Lucide, Tailwind CSS,
+React, and Vite) remain under their own open-source licenses (MIT, ISC,
+Apache-2.0, OFL-1.1). See THIRD-PARTY.md for details.
+
+7. Disclaimer
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

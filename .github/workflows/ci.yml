@@ -1,0 +1,49 @@
+# Validate, package and run the end-to-end smoke test on Windows and macOS.
+# Also called by release.yml before anything is published.
+name: ci
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - name: Validate, build release assets
+        run: node tools/build.mjs
+      - name: Contrast of every colour strategy at every hue
+        run: node tests/tools/contrast.mjs
+      - name: Release build is reproducible
+        run: |
+          sha1=$(sha256sum dist/atelier-kit.zip)
+          node tools/build.mjs > /dev/null
+          sha2=$(sha256sum dist/atelier-kit.zip)
+          test "$sha1" = "$sha2"
+
+  smoke:
+    needs: validate
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+        node: ["22.12.0", "24"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Build release assets
+        run: node tools/build.mjs
+      - name: End-to-end smoke test (setup, photos, build, checks)
+        run: node tests/smoke.mjs

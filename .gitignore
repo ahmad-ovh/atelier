@@ -1,0 +1,12 @@
+node_modules/
+dist/
+kit/app/publish/
+kit/app/.ssr/
+kit/app/public/assets/*
+!kit/app/public/assets/.gitkeep
+tests/out/
+.kit/
+.kit-download/
+*.log
+.DS_Store
+Thumbs.db

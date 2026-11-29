@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "systems": {
+    "portfolio": {
+      "label": "Personal Portfolio & Builder",
+      "dials": { "variance": 6, "density": 6, "motion": 6 },
+      "color_options": ["paper-neutral", "deep", "paper"],
+      "hues": [222, 162, 255, 185],
+      "type_latin": ["engineered", "civic", "humanist", "workshop"],
+      "type_arabic": ["contemporary", "kufi-modern"],
+      "nav": "nav-builder",
+      "hero_media": "hero-split-portrait",
+      "hero_nomedia": "hero-split-focus",
+      "showcase": "showcase-bento",
+      "support": ["support-marquee", "support-ledger", "closing-cta"],
+      "cadence": ["intro", "work", "skills", "experience/education", "contact"],
+      "ban": [
+        "Generic 3-column icon-box feature grids",
+        "Purple-to-cyan gradients or neon glows",
+        "Overlapping BentoCard background widgets on top-end meta text"
+      ]
+    },
+    "studio": {
+      "label": "Solo Studio & Visual Practice",
+      "dials": { "variance": 8, "density": 3, "motion": 3 },
+      "color_options": ["deep", "paper-neutral", "paper"],
+      "hues": [32, 25, 222, 162],
+      "type_latin": ["gallery", "atelier", "workshop"],
+      "type_arabic": ["contemporary", "kufi-modern"],
+      "nav": "nav-minimal",
+      "hero_media": "hero-work-first",
+      "hero_nomedia": "hero-work-first",
+      "showcase": "showcase-studio-plates",
+      "support": ["support-ledger", "closing-cta"],
+      "cadence": ["intro", "work", "exhibitions/about", "contact"],
+      "ban": [
+        "Developer or SaaS UI: Terminal icons, NumberTicker counters, Marquee strips, Copy email buttons, or GridPattern",
+        "Text or badges overlaid on top of photographs (put captions cleanly below)",
+        "Washed-out opacity-20 photo backgrounds inside cards"
+      ]
+    },
+    "landing": {
+      "label": "Freelance & Indie Launch Landing Page",
+      "dials": { "variance": 5, "density": 5, "motion": 6 },
+      "color_options": ["paper-neutral", "deep", "paper"],
+      "hues": [222, 162, 38, 255],
+      "type_latin": ["engineered", "workshop", "civic"],
+      "type_arabic": ["contemporary", "kufi-modern"],
+      "nav": "nav-builder",
+      "hero_media": "hero-conversion",
+      "hero_nomedia": "hero-conversion",
+      "showcase": "showcase-offers",
+      "support": ["support-process", "support-faq", "closing-cta"],
+      "cadence": ["intro", "proof/highlights", "offers/features", "process", "faq", "contact"],
+      "ban": [
+        "Burying the primary CTA below the fold",
+        "Fake testimonials, invented pricing, or generic SaaS stock buzzwords",
+        "Company/agency framing (personal & indie solo framing only)"
+      ]
+    },
+    "editorial": {
+      "label": "Writer, Academic & Research Dossier",
+      "dials": { "variance": 4, "density": 7, "motion": 2 },
+      "color_options": ["paper", "paper-neutral", "deep"],
+      "hues": [222, 185, 162, 25],
+      "type_latin": ["humanist", "civic", "scholar"],
+      "type_arabic": ["contemporary", "kufi-modern"],
+      "nav": "nav-minimal",
+      "hero_media": "hero-split-portrait",
+      "hero_nomedia": "hero-split-focus",
+      "showcase": "showcase-dossier",
+      "support": ["support-ledger", "support-faq", "closing-cta"],
+      "cadence": ["intro", "writing/research", "experience/education", "contact"],
+      "ban": [
+        "BorderBeam glows, Marquee tickers, or noisy GridPattern backdrops",
+        "BentoGrid cards for text-heavy publications",
+        "Heavy motion or hover tilt on reading surfaces"
+      ]
+    },
+    "creator": {
+      "label": "Indie Maker & Personal Brand Hub",
+      "dials": { "variance": 7, "density": 5, "motion": 7 },
+      "color_options": ["deep", "paper-neutral"],
+      "hues": [38, 222, 350, 162],
+      "type_latin": ["workshop", "engineered", "humanist"],
+      "type_arabic": ["contemporary", "kufi-modern"],
+      "nav": "nav-builder",
+      "hero_media": "hero-conversion",
+      "hero_nomedia": "hero-split-focus",
+      "showcase": "showcase-bento",
+      "support": ["support-marquee", "support-faq", "closing-cta"],
+      "cadence": ["intro", "featured-projects", "stack/topics", "faq/links", "contact"],
+      "ban": [
+        "Generic 3-column icon grids or purple gradients",
+        "More than one BorderBeam on the page",
+        "Overlapping fixed Dock + sticky header"
+      ]
+    }
+  }
+}
